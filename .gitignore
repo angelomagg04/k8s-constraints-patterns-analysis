@@ -1,0 +1,24 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Legacy credential files
+keys/
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+temp(old)/
+
+**/downloaded_files/
+**/search_state.json
+**/mining_state.json
+**/model_state.json
+**/analyses.json
+**/*cache*.jsonl
+**/failures.json*
+
+notes.txt
+analisifiltro.txt
