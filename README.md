@@ -1,9 +1,8 @@
 # Kubernetes Constraints Patterns Analysis
 
-This project studies how Kubernetes scheduling features are used in public
-GitHub repositories.
+This project studies how Kubernetes scheduling constraints are used in public GitHub repositories/projects.
 
-The research focuses on recurring configuration patterns related to:
+The research focuseson the "hard" version of the recurring configuration patterns related to:
 
 - Affinity
 - Topology spread constraints
