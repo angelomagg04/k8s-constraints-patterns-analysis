@@ -1,8 +1,8 @@
 """Classify Kubernetes scheduling configurations and summarize recurring patterns.
 
 Examples:
-    python analyze_llm_files.py path\\to\\downloaded_files --provider ollama
-    python analyze_llm_files.py path\\to\\downloaded_files --provider gemini
+    python extractPatterns_fromFiles_llm.py path\\to\\downloaded_files --provider ollama
+    python extractPatterns_fromFiles_llm.py path\\to\\downloaded_files --provider gemini
 
 Gemini reads ``GEMINI_K8S_ANALYZE_API_KEY`` from the project-root ``.env``
 (or its legacy text file); other provider keys can also be set in ``.env``.

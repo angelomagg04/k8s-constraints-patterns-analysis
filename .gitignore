@@ -11,14 +11,7 @@ __pycache__/
 .venv/
 venv/
 temp(old)/
-
-**/downloaded_files/
-**/search_state.json
-**/mining_state.json
-**/model_state.json
-**/analyses.json
-**/*cache*.jsonl
-**/failures.json*
+otherscripts/
 
 notes.txt
 analisifiltro.txt
@@ -27,6 +20,5 @@ analisifiltro.txt
 data/**
 !data/**/
 !data/*/*_filtered.csv
-!data/**/downloaded_files_analysis/experimental_patterns_report*.json
-!data/**/downloaded_files_analysis/experimental_patterns_report*.md
+!data/**/downloaded_files_analysis/
 data/KubernetesGeneral/
