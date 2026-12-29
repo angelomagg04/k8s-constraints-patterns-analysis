@@ -22,3 +22,11 @@ temp(old)/
 
 notes.txt
 analisifiltro.txt
+
+# Keep only filtered CSVs and generated reports under data/
+data/**
+!data/**/
+!data/*/*_filtered.csv
+!data/**/downloaded_files_analysis/experimental_patterns_report*.json
+!data/**/downloaded_files_analysis/experimental_patterns_report*.md
+data/KubernetesGeneral/

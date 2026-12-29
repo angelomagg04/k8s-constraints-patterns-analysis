@@ -1,0 +1,2129 @@
+{
+  "report_version": 1,
+  "generated_at": "2026-12-02T17:35:00.692906+00:00",
+  "mode": "ai",
+  "focus": "priority",
+  "analysis_dir": "C:\\Users\\super\\OneDrive\\Desktop\\Kubernetes\\benchmining\\data\\kind_PriorityClass - sizestamps\\downloaded_files_analysis",
+  "downloaded_dir": "C:\\Users\\super\\OneDrive\\Desktop\\Kubernetes\\benchmining\\data\\kind_PriorityClass - sizestamps\\downloaded_files",
+  "download_inventory": {
+    "index_found": true,
+    "index_path": "C:\\Users\\super\\OneDrive\\Desktop\\Kubernetes\\benchmining\\data\\kind_PriorityClass - sizestamps\\downloaded_files\\.download_index.jsonl",
+    "index_records": 312,
+    "unique_successful_files": 308,
+    "unique_repositories": 308,
+    "malformed_index_lines": 0
+  },
+  "analysis_stats": {
+    "successful_analysis_records": 279,
+    "failed_file_count": 21,
+    "failure_log_entries": 21,
+    "malformed_cache_lines": 0,
+    "malformed_failure_lines": 0
+  },
+  "coverage": {
+    "focus": "priority",
+    "focus_label": "PriorityClass (priorityClassName, PriorityClass)",
+    "indexed_repositories": 308,
+    "analyzed_repositories": 279,
+    "repositories_with_observations": 250,
+    "repositories_matching_focus": 249,
+    "repositories_matching_focus_pct": 89.25,
+    "repositories_with_generalizable_patterns": 249,
+    "analyzed_files": 279,
+    "files_with_observations": 250,
+    "files_matching_focus": 249,
+    "files_with_generalizable_patterns": 249,
+    "total_observations_all": 424,
+    "total_observations": 390,
+    "family_drift_corrections": 0,
+    "analysis_repository_coverage_pct": 90.58,
+    "artifact_repository_breakdown": {
+      "concrete_static_config": 208,
+      "doc_or_test_fixture": 12,
+      "helm_values_or_chart": 74,
+      "templated_values": 30
+    },
+    "artifact_observation_breakdown": {
+      "concrete_static_config": 339,
+      "doc_or_test_fixture": 19,
+      "helm_values_or_chart": 85,
+      "templated_values": 32
+    },
+    "min_repositories_threshold": 2
+  },
+  "atomic_patterns": [
+    {
+      "canonical_id": "Priority:Def:PreemptLowerPriority",
+      "category": "PriorityClass",
+      "title": "Definizione PriorityClass standard (PreemptLowerPriority)",
+      "is_generalizable": true,
+      "repository_count": 227,
+      "concrete_repository_count": 187,
+      "templated_or_fixture_repository_count": 40,
+      "percentage_of_analyzed_repositories": 81.36,
+      "percentage_of_focus_repositories": 91.16,
+      "percentage_of_indexed_repositories": 73.7,
+      "file_count": 227,
+      "observation_count": 276,
+      "abstract_params": {
+        "globalDefault": null,
+        "preemptionPolicy": "PreemptLowerPriority"
+      },
+      "modifiers": [],
+      "observed_topology_keys": [],
+      "observed_max_skews": [],
+      "observed_min_domains": [],
+      "observed_weights": [],
+      "observed_node_keys": [],
+      "observed_priority_names": [],
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 250
+        }
+      ],
+      "confidence_counts": {
+        "high": 240,
+        "low": 1,
+        "medium": 35
+      },
+      "sample_configuration": {
+        "frammento": "kind: PriorityClass"
+      },
+      "examples": [
+        {
+          "repository": "23technologies/gardener-extension-provider-hcloud",
+          "file": "23technologies__gardener-extension-provider-hcloud__priorityclass__417db6c8d8.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "kind: PriorityClass"
+        },
+        {
+          "repository": "Agenta-AI/agenta",
+          "file": "Agenta-AI__agenta__spare-capacity__8d22b2fa26.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "kind: PriorityClass"
+        },
+        {
+          "repository": "agentydragon/ducktape",
+          "file": "agentydragon__ducktape__priorities__f96af3ed18.yaml",
+          "workload_kind": "PriorityClass",
+          "evidence": "$[doc4]"
+        }
+      ],
+      "experimental_blueprint": {
+        "objective": "Verificare la definizione di PriorityClass con preemption abilitata (`PreemptLowerPriority`) e l'eviction di pod meno prioritari.",
+        "cluster_topology": "Cluster saturo con due PriorityClass (`low-prio`: value=100, `high-prio`: value=10000, preemptionPolicy=PreemptLowerPriority).",
+        "workload_spec": {
+          "apiVersion": "scheduling.k8s.io/v1",
+          "kind": "PriorityClass",
+          "metadata": {
+            "name": "high-priority"
+          },
+          "value": 10000,
+          "preemptionPolicy": "PreemptLowerPriority",
+          "globalDefault": false
+        },
+        "trigger_condition": "Riempire il cluster con pod `low-prio`, poi sottomettere pod con `priorityClassName: high-priority`.",
+        "expected_behavior": "Lo scheduler seleziona vittime `low-prio` sullo stesso nodo, le termina (Preempted) e schedula i pod ad alta priorità.",
+        "metrics_to_collect": [
+          "Numero di eviction/preemption",
+          "Latenza di preemption",
+          "Pod Running per classe"
+        ]
+      }
+    },
+    {
+      "canonical_id": "Priority:Def:NonPreempting",
+      "category": "PriorityClass",
+      "title": "Definizione PriorityClass senza preemption (Never)",
+      "is_generalizable": true,
+      "repository_count": 24,
+      "concrete_repository_count": 23,
+      "templated_or_fixture_repository_count": 1,
+      "percentage_of_analyzed_repositories": 8.6,
+      "percentage_of_focus_repositories": 9.64,
+      "percentage_of_indexed_repositories": 7.79,
+      "file_count": 24,
+      "observation_count": 36,
+      "abstract_params": {
+        "globalDefault": null,
+        "preemptionPolicy": "Never"
+      },
+      "modifiers": [],
+      "observed_topology_keys": [],
+      "observed_max_skews": [],
+      "observed_min_domains": [],
+      "observed_weights": [],
+      "observed_node_keys": [],
+      "observed_priority_names": [],
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 34
+        },
+        {
+          "kind": "Pod",
+          "count": 1
+        }
+      ],
+      "confidence_counts": {
+        "high": 35,
+        "medium": 1
+      },
+      "sample_configuration": {
+        "frammento": "kind: PriorityClass, name: silo-transcode, value: -1000, preemptionPolicy: Never"
+      },
+      "examples": [
+        {
+          "repository": "aclerici38/home-ops",
+          "file": "aclerici38__home-ops__priorityclass__2f6722ff53.yaml",
+          "workload_kind": "PriorityClass",
+          "evidence": "kind: PriorityClass, name: silo-transcode"
+        },
+        {
+          "repository": "aclerici38/home-ops",
+          "file": "aclerici38__home-ops__priorityclass__2f6722ff53.yaml",
+          "workload_kind": "PriorityClass",
+          "evidence": "preemptionPolicy: Never"
+        },
+        {
+          "repository": "awslabs/mountpoint-s3-csi-driver",
+          "file": "awslabs__mountpoint-s3-csi-driver__mount-s3-priority__7e8250899d.yaml",
+          "workload_kind": "PriorityClass",
+          "evidence": "preemptionPolicy: Never"
+        }
+      ],
+      "experimental_blueprint": {
+        "objective": "Testare PriorityClass non-preempting (`preemptionPolicy: Never`): ordinamento prioritario in coda senza eviction di pod attivi.",
+        "cluster_topology": "Cluster saturo con `low-prio` (100), `high-nonpreempt` (10000, preemptionPolicy=Never) e un workload `medium` in coda.",
+        "workload_spec": {
+          "apiVersion": "scheduling.k8s.io/v1",
+          "kind": "PriorityClass",
+          "metadata": {
+            "name": "high-nonpreempting"
+          },
+          "value": 10000,
+          "preemptionPolicy": "Never",
+          "globalDefault": false
+        },
+        "trigger_condition": "Sottomettere pod `high-nonpreempt` mentre il cluster è saturo, poi liberare gradualmente risorse.",
+        "expected_behavior": "Nessun pod `low-prio` viene terminato; i pod `high-nonpreempt` restano Pending ma vengono schedulati prima dei pod `medium` appena si libera capacità.",
+        "metrics_to_collect": [
+          "0 preemption eseguite",
+          "Ordine di scheduling al rilascio risorse"
+        ]
+      }
+    },
+    {
+      "canonical_id": "Priority:Assign:custom-high",
+      "category": "PriorityClass",
+      "title": "Assegnazione PriorityClass (Classe custom alta priorità)",
+      "is_generalizable": true,
+      "repository_count": 18,
+      "concrete_repository_count": 16,
+      "templated_or_fixture_repository_count": 2,
+      "percentage_of_analyzed_repositories": 6.45,
+      "percentage_of_focus_repositories": 7.23,
+      "percentage_of_indexed_repositories": 5.84,
+      "file_count": 18,
+      "observation_count": 24,
+      "abstract_params": {
+        "priority_tier": "custom-high"
+      },
+      "modifiers": [],
+      "observed_topology_keys": [],
+      "observed_max_skews": [],
+      "observed_min_domains": [],
+      "observed_weights": [],
+      "observed_node_keys": [],
+      "observed_priority_names": [
+        {
+          "value": "high-priority",
+          "repository_count": 7
+        },
+        {
+          "value": "longhorn-critical",
+          "repository_count": 6
+        },
+        {
+          "value": "alloy-high-priority",
+          "repository_count": 1
+        },
+        {
+          "value": "ate-node-critical",
+          "repository_count": 1
+        },
+        {
+          "value": "drasi-infrastructure",
+          "repository_count": 1
+        },
+        {
+          "value": "kubevirt-cluster-critical",
+          "repository_count": 1
+        },
+        {
+          "value": "openebs-lvm-localpv-csi-controller-critical",
+          "repository_count": 1
+        },
+        {
+          "value": "openebs-lvm-localpv-csi-node-critical",
+          "repository_count": 1
+        }
+      ],
+      "top_workload_kinds": [
+        {
+          "kind": "Deployment",
+          "count": 6
+        },
+        {
+          "kind": "DaemonSet",
+          "count": 4
+        },
+        {
+          "kind": "DaemonSet/Deployment",
+          "count": 3
+        },
+        {
+          "kind": "MetalLB",
+          "count": 3
+        },
+        {
+          "kind": "StatefulSet",
+          "count": 2
+        },
+        {
+          "kind": "Vault",
+          "count": 1
+        },
+        {
+          "kind": "Elasticsearch",
+          "count": 1
+        },
+        {
+          "kind": "deployment",
+          "count": 1
+        }
+      ],
+      "confidence_counts": {
+        "high": 24
+      },
+      "sample_configuration": {
+        "priorityClassName": "high-priority"
+      },
+      "examples": [
+        {
+          "repository": "bank-vaults/vault-operator",
+          "file": "bank-vaults__vault-operator__cr-priority__9994bf56ed.yaml",
+          "workload_kind": "Vault",
+          "evidence": "spec.vaultPodSpec.priorityClassName and spec.vaultConfigurerPodSpec.priorityClassName"
+        },
+        {
+          "repository": "berops/claudie",
+          "file": "berops__claudie__longhorn__c60c2d9af4.yaml",
+          "workload_kind": "DaemonSet",
+          "evidence": "$[doc42].spec.template.spec.priorityClassName"
+        },
+        {
+          "repository": "berops/claudie",
+          "file": "berops__claudie__longhorn__c60c2d9af4.yaml",
+          "workload_kind": "Deployment",
+          "evidence": "$[doc43].spec.template.spec.priorityClassName"
+        }
+      ],
+      "experimental_blueprint": {
+        "objective": "Valutare ordinamento in coda e preemption rispetto a workload di bassa priorità in cluster saturo.",
+        "cluster_topology": "Cluster a capacità limitata saturato al ~95% da pod filler `low-priority` (valore 100).",
+        "workload_spec": {
+          "kind": "Deployment",
+          "replicas": 3,
+          "priorityClassName": "high-priority",
+          "priorityClass_definition": {
+            "value": 1000000,
+            "preemptionPolicy": "PreemptLowerPriority"
+          }
+        },
+        "trigger_condition": "Sottomettere i pod ad alta priorità mentre la coda contiene già pod a bassa priorità o il cluster è pieno.",
+        "expected_behavior": "Lo scheduler seleziona e termina (evict) i pod `low-priority` necessari per liberare spazio ai pod critici.",
+        "metrics_to_collect": [
+          "Numero di preemption eseguite",
+          "Tempo tra creazione pod e inizio esecuzione",
+          "Ordine di dequeue"
+        ]
+      }
+    },
+    {
+      "canonical_id": "Priority:Def:GlobalDefault",
+      "category": "PriorityClass",
+      "title": "Definizione PriorityClass globalDefault=true",
+      "is_generalizable": true,
+      "repository_count": 16,
+      "concrete_repository_count": 16,
+      "templated_or_fixture_repository_count": 0,
+      "percentage_of_analyzed_repositories": 5.73,
+      "percentage_of_focus_repositories": 6.43,
+      "percentage_of_indexed_repositories": 5.19,
+      "file_count": 16,
+      "observation_count": 19,
+      "abstract_params": {
+        "globalDefault": true,
+        "preemptionPolicy": "PreemptLowerPriority"
+      },
+      "modifiers": [],
+      "observed_topology_keys": [],
+      "observed_max_skews": [],
+      "observed_min_domains": [],
+      "observed_weights": [],
+      "observed_node_keys": [],
+      "observed_priority_names": [],
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 19
+        }
+      ],
+      "confidence_counts": {
+        "high": 19
+      },
+      "sample_configuration": {
+        "frammento": "kind: PriorityClass, name: nameValue, value: 2, globalDefault: true"
+      },
+      "examples": [
+        {
+          "repository": "aks-lts/kubernetes",
+          "file": "aks-lts__kubernetes__scheduling.k8s.io.v1.PriorityClass__f6b011ab73.yaml",
+          "workload_kind": "PriorityClass",
+          "evidence": "apiVersion: scheduling.k8s.io/v1, kind: PriorityClass"
+        },
+        {
+          "repository": "aks-lts/kubernetes",
+          "file": "aks-lts__kubernetes__scheduling.k8s.io.v1.PriorityClass__f6b011ab73.yaml",
+          "workload_kind": "PriorityClass",
+          "evidence": "globalDefault: true"
+        },
+        {
+          "repository": "dirtycajunrice/gitops",
+          "file": "dirtycajunrice__gitops__priority-classes__784ddb3978.yaml",
+          "workload_kind": "PriorityClass",
+          "evidence": "$[doc3]"
+        }
+      ],
+      "experimental_blueprint": {
+        "objective": "Verificare l'assegnazione automatica della PriorityClass marcata `globalDefault: true` ai pod senza `priorityClassName` esplicito.",
+        "cluster_topology": "Cluster con una PriorityClass `globalDefault: true` (es. value=0 o negativo) e una classe alta esplicita.",
+        "workload_spec": {
+          "apiVersion": "scheduling.k8s.io/v1",
+          "kind": "PriorityClass",
+          "metadata": {
+            "name": "default-priority"
+          },
+          "value": 100,
+          "globalDefault": true,
+          "preemptionPolicy": "PreemptLowerPriority"
+        },
+        "trigger_condition": "Creare un Deployment privo del campo `spec.priorityClassName`.",
+        "expected_behavior": "Il Priority admission controller valorizza automaticamente `priorityClassName` e `priority` del pod con quelli della classe globale.",
+        "metrics_to_collect": [
+          "Valore `spec.priority` assegnato ai pod senza classe esplicita",
+          "Comportamento rispetto a classi superiori/inferiori"
+        ]
+      }
+    },
+    {
+      "canonical_id": "Priority:Assign:custom-named",
+      "category": "PriorityClass",
+      "title": "Assegnazione PriorityClass (Classe custom applicativa)",
+      "is_generalizable": true,
+      "repository_count": 16,
+      "concrete_repository_count": 14,
+      "templated_or_fixture_repository_count": 2,
+      "percentage_of_analyzed_repositories": 5.73,
+      "percentage_of_focus_repositories": 6.43,
+      "percentage_of_indexed_repositories": 5.19,
+      "file_count": 16,
+      "observation_count": 17,
+      "abstract_params": {
+        "priority_tier": "custom-named"
+      },
+      "modifiers": [],
+      "observed_topology_keys": [],
+      "observed_max_skews": [],
+      "observed_min_domains": [],
+      "observed_weights": [],
+      "observed_node_keys": [],
+      "observed_priority_names": [
+        {
+          "value": "overprovisioning",
+          "repository_count": 2
+        },
+        {
+          "value": "add-9999-priority",
+          "repository_count": 1
+        },
+        {
+          "value": "backup-priority",
+          "repository_count": 1
+        },
+        {
+          "value": "cockroachdb-operator",
+          "repository_count": 1
+        },
+        {
+          "value": "csi-gce-pd-controller",
+          "repository_count": 1
+        },
+        {
+          "value": "csi-gce-pd-node",
+          "repository_count": 1
+        },
+        {
+          "value": "csi-secrets-store",
+          "repository_count": 1
+        },
+        {
+          "value": "dagster-agent",
+          "repository_count": 1
+        }
+      ],
+      "top_workload_kinds": [
+        {
+          "kind": "Deployment",
+          "count": 6
+        },
+        {
+          "kind": "DaemonSet",
+          "count": 2
+        },
+        {
+          "kind": "Job",
+          "count": 1
+        },
+        {
+          "kind": "Elasticsearch",
+          "count": 1
+        },
+        {
+          "kind": "Pod",
+          "count": 1
+        },
+        {
+          "kind": "NodeScalingWatermark",
+          "count": 1
+        }
+      ],
+      "confidence_counts": {
+        "high": 14,
+        "medium": 3
+      },
+      "sample_configuration": {
+        "frammento": "spec:\n  template:\n    spec:\n      priorityClassName: add-9999-priority"
+      },
+      "examples": [
+        {
+          "repository": "apache/yunikorn-k8shim",
+          "file": "apache__yunikorn-k8shim__normal-priority-job-with-9999-priority-class__d82ebddf52.yaml",
+          "workload_kind": "Job",
+          "evidence": "$[doc2].spec.template.spec.priorityClassName"
+        },
+        {
+          "repository": "arch-anes/self-hosted-services",
+          "file": "arch-anes__self-hosted-services__velero__daa5cb254b.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "priorityClassName: backup-priority"
+        },
+        {
+          "repository": "Azure/aks-engine-azurestack",
+          "file": "Azure__aks-engine-azurestack__secrets-store-csi-driver__259fccfc2f.yaml",
+          "workload_kind": "DaemonSet",
+          "evidence": "lines 312-317, 467-472"
+        }
+      ],
+      "experimental_blueprint": {
+        "objective": "Valutare ordinamento in coda e preemption rispetto a workload di bassa priorità in cluster saturo.",
+        "cluster_topology": "Cluster a capacità limitata saturato al ~95% da pod filler `low-priority` (valore 100).",
+        "workload_spec": {
+          "kind": "Deployment",
+          "replicas": 3,
+          "priorityClassName": "high-priority",
+          "priorityClass_definition": {
+            "value": 1000000,
+            "preemptionPolicy": "PreemptLowerPriority"
+          }
+        },
+        "trigger_condition": "Sottomettere i pod ad alta priorità mentre la coda contiene già pod a bassa priorità o il cluster è pieno.",
+        "expected_behavior": "Lo scheduler seleziona e termina (evict) i pod `low-priority` necessari per liberare spazio ai pod critici.",
+        "metrics_to_collect": [
+          "Numero di preemption eseguite",
+          "Tempo tra creazione pod e inizio esecuzione",
+          "Ordine di dequeue"
+        ]
+      }
+    },
+    {
+      "canonical_id": "Priority:Assign:custom-standard-or-low",
+      "category": "PriorityClass",
+      "title": "Assegnazione PriorityClass (Classe custom standard/bassa/test)",
+      "is_generalizable": true,
+      "repository_count": 12,
+      "concrete_repository_count": 10,
+      "templated_or_fixture_repository_count": 2,
+      "percentage_of_analyzed_repositories": 4.3,
+      "percentage_of_focus_repositories": 4.82,
+      "percentage_of_indexed_repositories": 3.9,
+      "file_count": 12,
+      "observation_count": 12,
+      "abstract_params": {
+        "priority_tier": "custom-standard-or-low"
+      },
+      "modifiers": [],
+      "observed_topology_keys": [],
+      "observed_max_skews": [],
+      "observed_min_domains": [],
+      "observed_weights": [],
+      "observed_node_keys": [],
+      "observed_priority_names": [
+        {
+          "value": "workflow-controller",
+          "repository_count": 8
+        },
+        {
+          "value": "amd-gpu-operator-workflow-controller-pc",
+          "repository_count": 2
+        },
+        {
+          "value": "backstage-chart-test",
+          "repository_count": 1
+        },
+        {
+          "value": "low-priority",
+          "repository_count": 1
+        }
+      ],
+      "top_workload_kinds": [
+        {
+          "kind": "Deployment",
+          "count": 8
+        }
+      ],
+      "confidence_counts": {
+        "high": 11,
+        "medium": 1
+      },
+      "sample_configuration": {
+        "priorityClassName": "workflow-controller"
+      },
+      "examples": [
+        {
+          "repository": "aws-samples/appmod-blueprints",
+          "file": "aws-samples__appmod-blueprints__install__7165e12a57.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "lines 3230-3235"
+        },
+        {
+          "repository": "backstage/charts",
+          "file": "backstage__charts__priorityClassName-values__84d0226033.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "$[doc1].backstage.priorityClassName"
+        },
+        {
+          "repository": "DataDog/integrations-core",
+          "file": "DataDog__integrations-core__quick-start-minimal__e8697bd45b.yaml",
+          "workload_kind": "Deployment",
+          "evidence": "$[doc47].spec.template.spec.priorityClassName"
+        }
+      ],
+      "experimental_blueprint": {
+        "objective": "Valutare ordinamento in coda e preemption rispetto a workload di bassa priorità in cluster saturo.",
+        "cluster_topology": "Cluster a capacità limitata saturato al ~95% da pod filler `low-priority` (valore 100).",
+        "workload_spec": {
+          "kind": "Deployment",
+          "replicas": 3,
+          "priorityClassName": "high-priority",
+          "priorityClass_definition": {
+            "value": 1000000,
+            "preemptionPolicy": "PreemptLowerPriority"
+          }
+        },
+        "trigger_condition": "Sottomettere i pod ad alta priorità mentre la coda contiene già pod a bassa priorità o il cluster è pieno.",
+        "expected_behavior": "Lo scheduler seleziona e termina (evict) i pod `low-priority` necessari per liberare spazio ai pod critici.",
+        "metrics_to_collect": [
+          "Numero di preemption eseguite",
+          "Tempo tra creazione pod e inizio esecuzione",
+          "Ordine di dequeue"
+        ]
+      }
+    },
+    {
+      "canonical_id": "Priority:Assign:system-cluster-critical",
+      "category": "PriorityClass",
+      "title": "Assegnazione PriorityClass (system-cluster-critical (built-in cluster))",
+      "is_generalizable": true,
+      "repository_count": 3,
+      "concrete_repository_count": 3,
+      "templated_or_fixture_repository_count": 0,
+      "percentage_of_analyzed_repositories": 1.08,
+      "percentage_of_focus_repositories": 1.2,
+      "percentage_of_indexed_repositories": 0.97,
+      "file_count": 3,
+      "observation_count": 3,
+      "abstract_params": {
+        "priority_tier": "system-cluster-critical"
+      },
+      "modifiers": [],
+      "observed_topology_keys": [],
+      "observed_max_skews": [],
+      "observed_min_domains": [],
+      "observed_weights": [],
+      "observed_node_keys": [],
+      "observed_priority_names": [
+        {
+          "value": "system-cluster-critical",
+          "repository_count": 3
+        }
+      ],
+      "top_workload_kinds": [],
+      "confidence_counts": {
+        "high": 3
+      },
+      "sample_configuration": {
+        "priorityClassName": "system-cluster-critical"
+      },
+      "examples": [
+        {
+          "repository": "beclab/Olares",
+          "file": "beclab__Olares__argo_deployment__fc446bd0c4.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "lines 161, 268"
+        },
+        {
+          "repository": "cozystack/cozystack",
+          "file": "cozystack__cozystack__values__2fe6e6e003.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "$[doc1].priorityClassName"
+        },
+        {
+          "repository": "devtron-labs/charts",
+          "file": "devtron-labs__charts__values__5a8a36ec78.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "$[doc1].priorityClassName"
+        }
+      ],
+      "experimental_blueprint": {
+        "objective": "Valutare ordinamento in coda e preemption rispetto a workload di bassa priorità in cluster saturo.",
+        "cluster_topology": "Cluster a capacità limitata saturato al ~95% da pod filler `low-priority` (valore 100).",
+        "workload_spec": {
+          "kind": "Deployment",
+          "replicas": 3,
+          "priorityClassName": "system-cluster-critical",
+          "priorityClass_definition": {
+            "value": "built-in",
+            "preemptionPolicy": "PreemptLowerPriority"
+          }
+        },
+        "trigger_condition": "Sottomettere i pod ad alta priorità mentre la coda contiene già pod a bassa priorità o il cluster è pieno.",
+        "expected_behavior": "Lo scheduler seleziona e termina (evict) i pod `low-priority` necessari per liberare spazio ai pod critici.",
+        "metrics_to_collect": [
+          "Numero di preemption eseguite",
+          "Tempo tra creazione pod e inizio esecuzione",
+          "Ordine di dequeue"
+        ]
+      }
+    },
+    {
+      "canonical_id": "Priority:Assign:templated",
+      "category": "PriorityClass",
+      "title": "Assegnazione PriorityClass (Parametrizzata (template Helm))",
+      "is_generalizable": true,
+      "repository_count": 3,
+      "concrete_repository_count": 0,
+      "templated_or_fixture_repository_count": 3,
+      "percentage_of_analyzed_repositories": 1.08,
+      "percentage_of_focus_repositories": 1.2,
+      "percentage_of_indexed_repositories": 0.97,
+      "file_count": 3,
+      "observation_count": 3,
+      "abstract_params": {
+        "priority_tier": "templated"
+      },
+      "modifiers": [],
+      "observed_topology_keys": [],
+      "observed_max_skews": [],
+      "observed_min_domains": [],
+      "observed_weights": [],
+      "observed_node_keys": [],
+      "observed_priority_names": [
+        {
+          "value": "$KUBE_APP-$KUBE_DEPLOY_ID-priority",
+          "repository_count": 1
+        },
+        {
+          "value": "{{ $priorityClassName }}",
+          "repository_count": 1
+        },
+        {
+          "value": "{{ .Release.Name }}-workers",
+          "repository_count": 1
+        }
+      ],
+      "top_workload_kinds": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        }
+      ],
+      "confidence_counts": {
+        "high": 2,
+        "medium": 1
+      },
+      "sample_configuration": {
+        "frammento": "priorityClassName: {{ $priorityClassName }}"
+      },
+      "examples": [
+        {
+          "repository": "Agenta-AI/agenta",
+          "file": "Agenta-AI__agenta__spare-capacity__8d22b2fa26.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "priorityClassName: {{ $priorityClassName }}"
+        },
+        {
+          "repository": "jalantechnologies/flask-react-template",
+          "file": "jalantechnologies__flask-react-template__deployment__f7d6f824b5.yaml",
+          "workload_kind": "Deployment",
+          "evidence": "$[doc2].spec.template.spec.priorityClassName"
+        },
+        {
+          "repository": "tuist/tuist",
+          "file": "tuist__tuist__workloads__873db1e5f4.yaml",
+          "workload_kind": "Unspecified",
+          "evidence": "priorityClassName: {{ .Release.Name }}-workers"
+        }
+      ],
+      "experimental_blueprint": {
+        "objective": "Valutare ordinamento in coda e preemption rispetto a workload di bassa priorità in cluster saturo.",
+        "cluster_topology": "Cluster a capacità limitata saturato al ~95% da pod filler `low-priority` (valore 100).",
+        "workload_spec": {
+          "kind": "Deployment",
+          "replicas": 3,
+          "priorityClassName": "high-priority",
+          "priorityClass_definition": {
+            "value": 1000000,
+            "preemptionPolicy": "PreemptLowerPriority"
+          }
+        },
+        "trigger_condition": "Sottomettere i pod ad alta priorità mentre la coda contiene già pod a bassa priorità o il cluster è pieno.",
+        "expected_behavior": "Lo scheduler seleziona e termina (evict) i pod `low-priority` necessari per liberare spazio ai pod critici.",
+        "metrics_to_collect": [
+          "Numero di preemption eseguite",
+          "Tempo tra creazione pod e inizio esecuzione",
+          "Ordine di dequeue"
+        ]
+      }
+    }
+  ],
+  "composite_profiles": [
+    {
+      "profile_id": "PROFILE-01",
+      "pattern_ids": [
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 12,
+      "concrete_repository_count": 11,
+      "percentage_of_analyzed_repositories": 4.3,
+      "percentage_of_focus_repositories": 4.82,
+      "percentage_of_indexed_repositories": 3.9,
+      "file_count": 12,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 11
+        },
+        {
+          "kind": "Deployment",
+          "count": 5
+        },
+        {
+          "kind": "DaemonSet",
+          "count": 2
+        },
+        {
+          "kind": "Job",
+          "count": 1
+        },
+        {
+          "kind": "Pod",
+          "count": 1
+        },
+        {
+          "kind": "NodeScalingWatermark",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "apache/yunikorn-k8shim",
+          "file": "apache__yunikorn-k8shim__normal-priority-job-with-9999-priority-class__d82ebddf52.yaml"
+        },
+        {
+          "repository": "arch-anes/self-hosted-services",
+          "file": "arch-anes__self-hosted-services__velero__daa5cb254b.yaml"
+        },
+        {
+          "repository": "Azure/aks-engine-azurestack",
+          "file": "Azure__aks-engine-azurestack__secrets-store-csi-driver__259fccfc2f.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-02",
+      "pattern_ids": [
+        "Priority:Assign:custom-standard-or-low",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 10,
+      "concrete_repository_count": 8,
+      "percentage_of_analyzed_repositories": 3.58,
+      "percentage_of_focus_repositories": 4.02,
+      "percentage_of_indexed_repositories": 3.25,
+      "file_count": 10,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 10
+        },
+        {
+          "kind": "Deployment",
+          "count": 7
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "aws-samples/appmod-blueprints",
+          "file": "aws-samples__appmod-blueprints__install__7165e12a57.yaml"
+        },
+        {
+          "repository": "backstage/charts",
+          "file": "backstage__charts__priorityClassName-values__84d0226033.yaml"
+        },
+        {
+          "repository": "DataDog/integrations-core",
+          "file": "DataDog__integrations-core__quick-start-minimal__e8697bd45b.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-03",
+      "pattern_ids": [
+        "Priority:Def:GlobalDefault",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 9,
+      "concrete_repository_count": 9,
+      "percentage_of_analyzed_repositories": 3.23,
+      "percentage_of_focus_repositories": 3.61,
+      "percentage_of_indexed_repositories": 2.92,
+      "file_count": 9,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 9
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "dirtycajunrice/gitops",
+          "file": "dirtycajunrice__gitops__priority-classes__784ddb3978.yaml"
+        },
+        {
+          "repository": "hail-is/hail",
+          "file": "hail-is__hail__bootstrap__4a54d7b04b.yaml"
+        },
+        {
+          "repository": "ionfury/homelab",
+          "file": "ionfury__homelab__priority-classes__5b77623ed6.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-04",
+      "pattern_ids": [
+        "PodAntiAff:Preferred:Hostname",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 7,
+      "concrete_repository_count": 6,
+      "percentage_of_analyzed_repositories": 2.51,
+      "percentage_of_focus_repositories": 2.81,
+      "percentage_of_indexed_repositories": 2.27,
+      "file_count": 7,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 7
+        },
+        {
+          "kind": "DaemonSet",
+          "count": 3
+        },
+        {
+          "kind": "DaemonSet/Deployment",
+          "count": 3
+        },
+        {
+          "kind": "Deployment",
+          "count": 2
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Scoring preferenziale con podAntiAffinity; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "berops/claudie",
+          "file": "berops__claudie__longhorn__c60c2d9af4.yaml"
+        },
+        {
+          "repository": "JamesTurland/JimsGarage",
+          "file": "JamesTurland__JimsGarage__longhorn__f9a3e09344.yaml"
+        },
+        {
+          "repository": "k3s-io/k3s",
+          "file": "k3s-io__k3s__longhorn__ef7d102354.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-05",
+      "pattern_ids": [
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 7,
+      "concrete_repository_count": 6,
+      "percentage_of_analyzed_repositories": 2.51,
+      "percentage_of_focus_repositories": 2.81,
+      "percentage_of_indexed_repositories": 2.27,
+      "file_count": 7,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 7
+        },
+        {
+          "kind": "Deployment",
+          "count": 2
+        },
+        {
+          "kind": "Vault",
+          "count": 1
+        },
+        {
+          "kind": "StatefulSet",
+          "count": 1
+        },
+        {
+          "kind": "Elasticsearch",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "bank-vaults/vault-operator",
+          "file": "bank-vaults__vault-operator__cr-priority__9994bf56ed.yaml"
+        },
+        {
+          "repository": "dragonflydb/dragonfly",
+          "file": "dragonflydb__dragonfly__priorityclassname-values__3d2dcd6533.yaml"
+        },
+        {
+          "repository": "drasi-project/drasi-platform",
+          "file": "drasi-project__drasi-platform__infra__faf262335c.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-06",
+      "pattern_ids": [
+        "Priority:Def:NonPreempting",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 4,
+      "concrete_repository_count": 4,
+      "percentage_of_analyzed_repositories": 1.43,
+      "percentage_of_focus_repositories": 1.61,
+      "percentage_of_indexed_repositories": 1.3,
+      "file_count": 4,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 4
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "defilantech/LLMKube",
+          "file": "defilantech__LLMKube__priority_classes__2a05f156f6.yaml"
+        },
+        {
+          "repository": "pytorch/ci-infra",
+          "file": "pytorch__ci-infra__priority-classes__904ddfb2c1.yaml"
+        },
+        {
+          "repository": "vrozaksen/home-ops",
+          "file": "vrozaksen__home-ops__priorityclass__a1749cc490.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-07",
+      "pattern_ids": [
+        "Priority:Def:GlobalDefault",
+        "Priority:Def:NonPreempting",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 3,
+      "concrete_repository_count": 3,
+      "percentage_of_analyzed_repositories": 1.08,
+      "percentage_of_focus_repositories": 1.2,
+      "percentage_of_indexed_repositories": 0.97,
+      "file_count": 3,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 3
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "GoogleCloudPlatform/terraform-google-enterprise-application",
+          "file": "GoogleCloudPlatform__terraform-google-enterprise-application__classes__5f688878ad.yaml"
+        },
+        {
+          "repository": "kalavai-net/kalavai-client",
+          "file": "kalavai-net__kalavai-client__pool_config_template__fd6c83346f.yaml"
+        },
+        {
+          "repository": "Pelado-Nerdworks/peladonerd",
+          "file": "Pelado-Nerdworks__peladonerd__01-priorityclasses__d609d4676d.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-08",
+      "pattern_ids": [
+        "Priority:Assign:templated",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 2,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.72,
+      "percentage_of_focus_repositories": 0.8,
+      "percentage_of_indexed_repositories": 0.65,
+      "file_count": 2,
+      "top_workload_kinds": [],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "Agenta-AI/agenta",
+          "file": "Agenta-AI__agenta__spare-capacity__8d22b2fa26.yaml"
+        },
+        {
+          "repository": "tuist/tuist",
+          "file": "tuist__tuist__workloads__873db1e5f4.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-09",
+      "pattern_ids": [
+        "NodeAff:Preferred:Unspecified",
+        "PodAntiAff:Preferred:OtherOrUnspecified",
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "Elasticsearch",
+          "count": 1
+        },
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Scoring preferenziale con podAntiAffinity; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "elementalcollision/GraphMemory-IDE",
+          "file": "elementalcollision__GraphMemory-IDE__elasticsearch-cluster__cfb56964be.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-10",
+      "pattern_ids": [
+        "NodeAff:Required:ControlPlaneOrRole",
+        "Priority:Assign:system-cluster-critical",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Restrizione del pool di nodi ammessi tramite nodeAffinity obbligatoria; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, pool di nodi etichettati + nodi esclusi dal selettore, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "beclab/Olares",
+          "file": "beclab__Olares__argo_deployment__fc446bd0c4.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-11",
+      "pattern_ids": [
+        "NodeAff:Required:CustomLabel",
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        },
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Restrizione del pool di nodi ammessi tramite nodeAffinity obbligatoria; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, pool di nodi etichettati + nodi esclusi dal selettore, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "timebertt/kubernetes-controller-sharding",
+          "file": "timebertt__kubernetes-controller-sharding__scale-up-worker-experiment__1b9f30dadf.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-12",
+      "pattern_ids": [
+        "NodeAff:Required:CustomLabel",
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 0,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Restrizione del pool di nodi ammessi tramite nodeAffinity obbligatoria; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, pool di nodi etichettati + nodi esclusi dal selettore, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "gardener/test-infra",
+          "file": "gardener__test-infra__reserve-excess-capacity__10a81741d5.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-13",
+      "pattern_ids": [
+        "NodeAff:Required:NodePoolOrInstance",
+        "Priority:Assign:custom-standard-or-low",
+        "Priority:Def:GlobalDefault",
+        "Priority:Def:NonPreempting"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        },
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Restrizione del pool di nodi ammessi tramite nodeAffinity obbligatoria; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, pool di nodi etichettati + nodi esclusi dal selettore, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "FHIR/auto-ig-builder",
+          "file": "FHIR__auto-ig-builder__reserved-capacity__92dffc0375.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-14",
+      "pattern_ids": [
+        "NodeAff:Required:NodePoolOrInstance",
+        "Priority:Assign:templated",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 0,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        },
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Restrizione del pool di nodi ammessi tramite nodeAffinity obbligatoria; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, pool di nodi etichettati + nodi esclusi dal selettore, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "jalantechnologies/flask-react-template",
+          "file": "jalantechnologies__flask-react-template__deployment__f7d6f824b5.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-15",
+      "pattern_ids": [
+        "NodeAff:Required:Unspecified",
+        "Priority:Assign:custom-standard-or-low",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Restrizione del pool di nodi ammessi tramite nodeAffinity obbligatoria; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, pool di nodi etichettati + nodi esclusi dal selettore, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "ROCm/gpu-operator",
+          "file": "ROCm__gpu-operator__remediation-deployment__f35bcef14b.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-16",
+      "pattern_ids": [
+        "NodeAff:Required:ZoneOrRegion",
+        "PodAff:Required:Hostname",
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        },
+        {
+          "kind": "MetalLB",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Restrizione del pool di nodi ammessi tramite nodeAffinity obbligatoria; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, pool di nodi etichettati + nodi esclusi dal selettore, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "ocp-power-automation/ocp4-playbooks-extras",
+          "file": "ocp-power-automation__ocp4-playbooks-extras__e2e__2a4233c6ed.yml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-17",
+      "pattern_ids": [
+        "NodeAff:Required:ZoneOrRegion",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "deployment",
+          "count": 1
+        },
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Restrizione del pool di nodi ammessi tramite nodeAffinity obbligatoria; Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, pool di nodi etichettati + nodi esclusi dal selettore, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "uc-cdis/gen3-helm",
+          "file": "uc-cdis__gen3-helm__grafana-alloy__67ab5aa7f8.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-18",
+      "pattern_ids": [
+        "PodAff:Required:Hostname",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "MetalLB",
+          "count": 1
+        },
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "metallb/metallb-operator",
+          "file": "metallb__metallb-operator__metallb-advanced-config__5da943666e.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-19",
+      "pattern_ids": [
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "DaemonSet",
+          "count": 1
+        },
+        {
+          "kind": "StatefulSet",
+          "count": 1
+        },
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3-4 nodi worker etichettati con `kubernetes.io/hostname`, PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "scalabilità repliche oltre la soglia nodi/skew o drenaggio di 1 nodo; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "rezabojnordi/sre_devops_command",
+          "file": "rezabojnordi__sre_devops_command__openebs__d9067c18f4.yaml"
+        }
+      ]
+    },
+    {
+      "profile_id": "PROFILE-20",
+      "pattern_ids": [
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority",
+        "TSC:Soft:Zone:maxSkew=1"
+      ],
+      "repository_count": 1,
+      "concrete_repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_focus_repositories": 0.4,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1,
+      "top_workload_kinds": [
+        {
+          "kind": "PriorityClass",
+          "count": 1
+        }
+      ],
+      "blueprint": {
+        "interaction_summary": "Prioritizzazione/preemption tramite priorityClassName",
+        "cluster_topology": "Cluster con 3 zone (`topology.kubernetes.io/zone`) x 2 nodi per zona (6 nodi totali), PriorityClass definite + workload filler a bassa priorità.",
+        "stress_condition": "guasto/cordon di una zona o scalabilità repliche > numero nodi idonei; saturazione risorse con pod a bassa priorità per testare preemption.",
+        "expected_interaction": "Tutti i vincoli `required` / `DoNotSchedule` agiscono in AND logico nella fase di Filter; il fallimento di uno solo blocca il pod in Pending, mentre `ScheduleAnyway` / `preferred` agiscono nella fase di Score."
+      },
+      "examples": [
+        {
+          "repository": "TEAMSchools/teamster",
+          "file": "TEAMSchools__teamster__values-override__57245ee1af.yaml"
+        }
+      ]
+    }
+  ],
+  "macro_profiles": [
+    {
+      "macro_ids": [
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 12,
+      "percentage_of_analyzed_repositories": 4.3,
+      "percentage_of_indexed_repositories": 3.9,
+      "file_count": 12
+    },
+    {
+      "macro_ids": [
+        "Priority:Assign:custom-standard-or-low",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 10,
+      "percentage_of_analyzed_repositories": 3.58,
+      "percentage_of_indexed_repositories": 3.25,
+      "file_count": 10
+    },
+    {
+      "macro_ids": [
+        "Priority:Def:GlobalDefault",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 9,
+      "percentage_of_analyzed_repositories": 3.23,
+      "percentage_of_indexed_repositories": 2.92,
+      "file_count": 9
+    },
+    {
+      "macro_ids": [
+        "PodAntiAff:Preferred:Hostname",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 7,
+      "percentage_of_analyzed_repositories": 2.51,
+      "percentage_of_indexed_repositories": 2.27,
+      "file_count": 7
+    },
+    {
+      "macro_ids": [
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 7,
+      "percentage_of_analyzed_repositories": 2.51,
+      "percentage_of_indexed_repositories": 2.27,
+      "file_count": 7
+    },
+    {
+      "macro_ids": [
+        "Priority:Def:NonPreempting",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 4,
+      "percentage_of_analyzed_repositories": 1.43,
+      "percentage_of_indexed_repositories": 1.3,
+      "file_count": 4
+    },
+    {
+      "macro_ids": [
+        "Priority:Def:GlobalDefault",
+        "Priority:Def:NonPreempting",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 3,
+      "percentage_of_analyzed_repositories": 1.08,
+      "percentage_of_indexed_repositories": 0.97,
+      "file_count": 3
+    },
+    {
+      "macro_ids": [
+        "Priority:Assign:templated",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 2,
+      "percentage_of_analyzed_repositories": 0.72,
+      "percentage_of_indexed_repositories": 0.65,
+      "file_count": 2
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Preferred:Unspecified",
+        "PodAntiAff:Preferred:OtherOrUnspecified",
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Required:ControlPlaneOrRole",
+        "Priority:Assign:system-cluster-critical",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Required:CustomLabel",
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Required:CustomLabel",
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Required:NodePoolOrInstance",
+        "Priority:Assign:custom-standard-or-low",
+        "Priority:Def:GlobalDefault",
+        "Priority:Def:NonPreempting"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Required:NodePoolOrInstance",
+        "Priority:Assign:templated",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Required:Unspecified",
+        "Priority:Assign:custom-standard-or-low",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Required:ZoneOrRegion",
+        "PodAff:Required:Hostname",
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "NodeAff:Required:ZoneOrRegion",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "PodAff:Required:Hostname",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-high",
+        "Priority:Def:PreemptLowerPriority"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    },
+    {
+      "macro_ids": [
+        "PodAntiAff:Required:Hostname",
+        "Priority:Assign:custom-named",
+        "Priority:Def:PreemptLowerPriority",
+        "TSC:Soft:Zone"
+      ],
+      "repository_count": 1,
+      "percentage_of_analyzed_repositories": 0.36,
+      "percentage_of_indexed_repositories": 0.32,
+      "file_count": 1
+    }
+  ],
+  "ai_provider": "gemini",
+  "ai_requested_model": "gemini-3.1-flash-lite",
+  "ai_effective_model": "gemini-3.6-flash",
+  "ai_synthesis": {
+    "pattern_catalog": [
+      {
+        "id": "EXP-01",
+        "name": "Standard Preempting PriorityClass Definition",
+        "kind": "atomic",
+        "source_atomic_ids": [
+          "Priority:Def:PreemptLowerPriority"
+        ],
+        "source_profile_ids": [],
+        "grounded_repository_count": 227,
+        "grounded_percentage_of_analyzed": 81.36,
+        "grounded_percentage_of_indexed": 73.7,
+        "grounded_file_count": 227,
+        "description": "Definizione di una PriorityClass standard con valore di priorità elevato e politica di preemption di default (PreemptLowerPriority). Consente ai pod associati di scacciare pod a priorità inferiore quando le risorse del cluster sono saturate.",
+        "generalized_yaml_template": "apiVersion: scheduling.k8s.io/v1\nkind: PriorityClass\nmetadata:\n  name: <high-priority-class>\nvalue: 1000000\nglobalDefault: false\ndescription: \"PriorityClass standard con preemption abilitata per carichi critici.\"",
+        "experimental_blueprint": {
+          "cluster_topology": "3 nodi worker con 4 CPU e 16GB RAM ciascuno",
+          "workload_setup": "Pod a bassa priorità che occupano la capacità totale del cluster (es. 12 CPU totali), seguiti dall'invio di pod con <high-priority-class> (richiesta 4 CPU).",
+          "stress_or_trigger": "Saturazione intenzionale delle risorse del cluster tramite pod di background a priorità standard/bassa.",
+          "expected_scheduler_behavior": "Il plugin di preemption sceglie le vittime a priorità inferiore, le cancella (eviction) e pianifica immediatamente i pod a priorità più alta.",
+          "metrics_to_collect": [
+            "scheduler_preemption_attempts_total",
+            "scheduler_pod_scheduling_duration_seconds",
+            "pod_eviction_latency"
+          ]
+        },
+        "realism_notes": "Presente in oltre l'81% dei repository analizzati come meccanismo primario per la protezione dei carichi critici."
+      },
+      {
+        "id": "EXP-05",
+        "name": "Low/Named Priority Assignment for Non-Critical Workloads",
+        "kind": "composite",
+        "source_atomic_ids": [
+          "Priority:Assign:custom-named",
+          "Priority:Assign:custom-standard-or-low",
+          "Priority:Def:PreemptLowerPriority"
+        ],
+        "source_profile_ids": [
+          "PROFILE-01",
+          "PROFILE-02"
+        ],
+        "grounded_repository_count": 22,
+        "grounded_percentage_of_analyzed": 7.89,
+        "grounded_percentage_of_indexed": 7.14,
+        "grounded_file_count": 22,
+        "description": "Assegnazione di classi di priorità esplicite custom (es. workflow controller, batch, overprovisioning) con valore basso o medio per prevenire l'impatto sui carichi principali.",
+        "generalized_yaml_template": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: <worker-app>\n  labels:\n    app: <worker-app>\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: <worker-app>\n  template:\n    metadata:\n      labels:\n        app: <worker-app>\n    spec:\n      priorityClassName: <low-priority-class>\n      containers:\n      - name: worker\n        image: registry.k8s.io/pause:3.9\n        resources:\n          requests:\n            cpu: \"500m\"\n            memory: \"512Mi\"",
+        "experimental_blueprint": {
+          "cluster_topology": "2 nodi worker",
+          "workload_setup": "Inizio pianificazione con <worker-app> (priorità bassa). Successivo arrivo di workload con priorità normale/alta.",
+          "stress_or_trigger": "Richiesta di risorse da parte di altri pod quando i nodi sono occupati dai worker a bassa priorità.",
+          "expected_scheduler_behavior": "I pod low-priority vengono sacrificati (preempted) immediatamente in favore dei nuovi pod con priorità superiore.",
+          "metrics_to_collect": [
+            "scheduler_e2e_scheduling_latency_seconds",
+            "eviction_rate_by_priority"
+          ]
+        },
+        "realism_notes": "Pattern tipico di architetture con worker di CI/CD, crawler o pod di buffer/overprovisioning."
+      },
+      {
+        "id": "EXP-03",
+        "name": "Global Default PriorityClass Configuration",
+        "kind": "atomic",
+        "source_atomic_ids": [
+          "Priority:Def:GlobalDefault",
+          "Priority:Def:PreemptLowerPriority"
+        ],
+        "source_profile_ids": [
+          "PROFILE-03",
+          "PROFILE-07"
+        ],
+        "grounded_repository_count": 12,
+        "grounded_percentage_of_analyzed": 4.3,
+        "grounded_percentage_of_indexed": 3.9,
+        "grounded_file_count": 12,
+        "description": "Configurazione di una PriorityClass con globalDefault=true. Tutti i pod nel cluster che non specificano esplicitamente un priorityClassName ereditano automaticamente questa priorità di default.",
+        "generalized_yaml_template": "apiVersion: scheduling.k8s.io/v1\nkind: PriorityClass\nmetadata:\n  name: <default-app-priority>\nvalue: 1000\nglobalDefault: true\ndescription: \"Priorità predefinita globale per tutti i pod sprovvisti di priorityClassName.\"",
+        "experimental_blueprint": {
+          "cluster_topology": "3 nodi worker",
+          "workload_setup": "Deployment standard senza specificare priorityClassName nel PodSpec.",
+          "stress_or_trigger": "Distribuzione di pod applicativi generici su cluster in cui è definita la PriorityClass con globalDefault=true.",
+          "expected_scheduler_behavior": "Admmission controller assegna automaticamente il valore di priorità 1000 ai pod in ingresso.",
+          "metrics_to_collect": [
+            "pod_priority_value_distribution",
+            "admission_webhook_latency"
+          ]
+        },
+        "realism_notes": "Presente nel 5.7% dei repository. Può esistere una sola PriorityClass con globalDefault=true attiva nel cluster."
+      },
+      {
+        "id": "EXP-04",
+        "name": "High Priority Workload Assignment",
+        "kind": "composite",
+        "source_atomic_ids": [
+          "Priority:Assign:custom-high",
+          "Priority:Def:PreemptLowerPriority"
+        ],
+        "source_profile_ids": [
+          "PROFILE-05"
+        ],
+        "grounded_repository_count": 7,
+        "grounded_percentage_of_analyzed": 2.51,
+        "grounded_percentage_of_indexed": 2.27,
+        "grounded_file_count": 7,
+        "description": "Assegnazione esplicita di una classe ad alta priorità custom a pod di infrastruttura o database critici per garantirne il posizionamento e la resilienza a discapito di workload minori.",
+        "generalized_yaml_template": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: <critical-app>\n  labels:\n    app: <critical-app>\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: <critical-app>\n  template:\n    metadata:\n      labels:\n        app: <critical-app>\n    spec:\n      priorityClassName: <high-priority-class>\n      containers:\n      - name: app\n        image: registry.k8s.io/pause:3.9\n        resources:\n          requests:\n            cpu: \"1\"\n            memory: \"1Gi\"",
+        "experimental_blueprint": {
+          "cluster_topology": "3 nodi worker (4 CPU ciascuno)",
+          "workload_setup": "Pod applicativi standard (priorità 100) che occupano tutte le CPU, seguiti da 2 repliche di <critical-app> con priorityClassName ad alta priorità.",
+          "stress_or_trigger": "Saturazione delle CPU e avvio simultaneo del Deployment critico.",
+          "expected_scheduler_behavior": "Lo scheduler sfrutta la fase di Preemption per terminare i pod standard necessari a fare spazio ai pod critici.",
+          "metrics_to_collect": [
+            "scheduler_preemption_attempts_total",
+            "pod_start_slowness",
+            "evicted_pods_counter"
+          ]
+        },
+        "realism_notes": "Pattern frequente per storage distribuito, ingress controller e componenti di monitoraggio."
+      },
+      {
+        "id": "EXP-07",
+        "name": "High Priority with Preferred Pod Anti-Affinity",
+        "kind": "composite",
+        "source_atomic_ids": [
+          "Priority:Assign:custom-high",
+          "Priority:Def:PreemptLowerPriority"
+        ],
+        "source_profile_ids": [
+          "PROFILE-04"
+        ],
+        "grounded_repository_count": 7,
+        "grounded_percentage_of_analyzed": 2.51,
+        "grounded_percentage_of_indexed": 2.27,
+        "grounded_file_count": 7,
+        "description": "Combinazione di alta priorità con anti-affinità preferenziale di pod (hostname). I pod ad alta priorità cercano di distribuirsi su nodi diversi, ma possono co-locarsi se le risorse sono ristrette, sacrificando prima i pod di priorità minore.",
+        "generalized_yaml_template": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: <ha-critical-app>\n  labels:\n    app: <ha-critical-app>\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: <ha-critical-app>\n  template:\n    metadata:\n      labels:\n        app: <ha-critical-app>\n    spec:\n      priorityClassName: <high-priority-class>\n      affinity:\n        podAntiAffinity:\n          preferredDuringSchedulingIgnoredDuringExecution:\n          - weight: 100\n            podAffinityTerm:\n              labelSelector:\n                matchExpressions:\n                - key: app\n                  operator: In\n                  values:\n                  - <ha-critical-app>\n              topologyKey: kubernetes.io/hostname\n      containers:\n      - name: app\n        image: registry.k8s.io/pause:3.9\n        resources:\n          requests:\n            cpu: \"1\"\n            memory: \"1Gi\"",
+        "experimental_blueprint": {
+          "cluster_topology": "3 nodi worker (2 CPU ciascuno)",
+          "workload_setup": "Nodi occupati in parte da pod normali. Avvio di 3 repliche con alta priorità e soft anti-affinity su hostname.",
+          "stress_or_trigger": "Simulare il fallimento di un nodo worker costringendo il re-scheduling dei pod ad alta priorità su 2 nodi rimasti.",
+          "expected_scheduler_behavior": "Lo scheduler tenta prima di distribuire i pod su nodi distinti (scoring); se impossibilitato, esegue la preemption di pod non critici e accetta la co-locazione.",
+          "metrics_to_collect": [
+            "scheduler_score_plugin_duration_seconds",
+            "pod_node_distribution_ratio",
+            "preemption_events_total"
+          ]
+        },
+        "realism_notes": "Rappresenta un pattern ad alta disponibilità molto diffuso (profilo con 7 repository nel dataset)."
+      },
+      {
+        "id": "EXP-08",
+        "name": "High Priority with Hard Topology and Node Constraints",
+        "kind": "composite",
+        "source_atomic_ids": [
+          "Priority:Assign:custom-high",
+          "Priority:Assign:custom-named",
+          "Priority:Def:PreemptLowerPriority"
+        ],
+        "source_profile_ids": [
+          "PROFILE-09",
+          "PROFILE-11",
+          "PROFILE-16",
+          "PROFILE-19",
+          "PROFILE-20"
+        ],
+        "grounded_repository_count": 5,
+        "grounded_percentage_of_analyzed": 1.79,
+        "grounded_percentage_of_indexed": 1.62,
+        "grounded_file_count": 5,
+        "description": "Interazione complessa tra classe di priorità elevata, regole rigide di NodeAffinity (zone/labels) e vincoli rigidi di PodAntiAffinity (hostname) o Topology Spread Constraints. La preemption viene eseguita SOLTANTO sui nodi che soddisfano tutti i vincoli di filtro hard.",
+        "generalized_yaml_template": "apiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  name: <stateful-critical-app>\n  labels:\n    app: <stateful-critical-app>\nspec:\n  replicas: 2\n  serviceName: <stateful-critical-app>\n  selector:\n    matchLabels:\n      app: <stateful-critical-app>\n  template:\n    metadata:\n      labels:\n        app: <stateful-critical-app>\n    spec:\n      priorityClassName: <high-priority-class>\n      affinity:\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: topology.kubernetes.io/zone\n                operator: In\n                values:\n                - <zone-a>\n        podAntiAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n          - labelSelector:\n              matchExpressions:\n              - key: app\n                operator: In\n                values:\n                - <stateful-critical-app>\n            topologyKey: kubernetes.io/hostname\n      containers:\n      - name: db\n        image: registry.k8s.io/pause:3.9\n        resources:\n          requests:\n            cpu: \"2\"\n            memory: \"2Gi\"",
+        "experimental_blueprint": {
+          "cluster_topology": "2 zone (<zone-a>, <zone-b>), 2 nodi per zona",
+          "workload_setup": "Nodi di <zone-a> completamente occupati da pod con priorità bassa. Nodi di <zone-b> liberi. Tentativo di schedulare pod in <zone-a> con hard node affinity.",
+          "stress_or_trigger": "Saturare i nodi ammissibili della zona specifica prima di avviare il workload critico vincolato a quella zona.",
+          "expected_scheduler_behavior": "Lo scheduler limita l'analisi di preemption esclusivamente ai nodi in <zone-a> che non violano la PodAntiAffinity rigida, ignorando la disponibilità di <zone-b>.",
+          "metrics_to_collect": [
+            "scheduler_filtering_duration_seconds",
+            "preemption_victims_per_node",
+            "unschedulable_pods_count"
+          ]
+        },
+        "realism_notes": "Dimostra come i vincoli rigidi di filtro limitino i candidati per la preemption, potendo causare pod Pending anche con risorse globali libere."
+      },
+      {
+        "id": "EXP-02",
+        "name": "Non-Preempting PriorityClass Definition",
+        "kind": "atomic",
+        "source_atomic_ids": [
+          "Priority:Def:NonPreempting"
+        ],
+        "source_profile_ids": [
+          "PROFILE-06"
+        ],
+        "grounded_repository_count": 4,
+        "grounded_percentage_of_analyzed": 1.43,
+        "grounded_percentage_of_indexed": 1.3,
+        "grounded_file_count": 4,
+        "description": "Definizione di una PriorityClass con preemptionPolicy impostata su 'Never'. I pod associati vengono posizionati in testa alla coda di scheduling rispetto ai pod con priorità inferiore, ma non causano l'eviction di pod già in esecuzione se le risorse scarseggiano.",
+        "generalized_yaml_template": "apiVersion: scheduling.k8s.io/v1\nkind: PriorityClass\nmetadata:\n  name: <non-preempting-priority>\nvalue: 500000\npreemptionPolicy: Never\nglobalDefault: false\ndescription: \"Priorità elevata nella coda di scheduling senza eviction dei pod esistenti.\"",
+        "experimental_blueprint": {
+          "cluster_topology": "2 nodi worker con capacità limitata (2 CPU ciascuno)",
+          "workload_setup": "Cluster completamente saturo di pod con priorità 100. Inserimento di pod con <non-preempting-priority> (valore 500000).",
+          "stress_or_trigger": "Mancanza di risorse disponibili nel cluster al momento dell'arrivo del pod senza preemption.",
+          "expected_scheduler_behavior": "I pod rimangono in stato Pending finché non si liberano risorse spontaneamente; non viene generata alcuna eviction su pod esistenti.",
+          "metrics_to_collect": [
+            "scheduler_pending_pods",
+            "scheduler_unschedulable_pods",
+            "scheduler_preemption_victims"
+          ]
+        },
+        "realism_notes": "Utilizzato per batch job o workload ad alta priorità di coda che non devono interrompere servizi già attivi."
+      },
+      {
+        "id": "EXP-06",
+        "name": "System Cluster Critical Priority for Node Infra",
+        "kind": "composite",
+        "source_atomic_ids": [
+          "Priority:Assign:system-cluster-critical",
+          "Priority:Def:PreemptLowerPriority"
+        ],
+        "source_profile_ids": [
+          "PROFILE-10"
+        ],
+        "grounded_repository_count": 1,
+        "grounded_percentage_of_analyzed": 0.36,
+        "grounded_percentage_of_indexed": 0.32,
+        "grounded_file_count": 1,
+        "description": "Uso della PriorityClass built-in 'system-cluster-critical' abbinata a vincoli di affinità di nodo (control-plane/role) per garantire l'esecuzione incondizionata dei componenti di sistema.",
+        "generalized_yaml_template": "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: <system-agent>\n  namespace: kube-system\n  labels:\n    app: <system-agent>\nspec:\n  selector:\n    matchLabels:\n      app: <system-agent>\n  template:\n    metadata:\n      labels:\n        app: <system-agent>\n    spec:\n      priorityClassName: system-cluster-critical\n      nodeSelector:\n        node-role.kubernetes.io/control-plane: \"\"\n      tolerations:\n      - key: node-role.kubernetes.io/control-plane\n        operator: Exists\n        effect: NoSchedule\n      containers:\n      - name: agent\n        image: registry.k8s.io/pause:3.9",
+        "experimental_blueprint": {
+          "cluster_topology": "3 nodi di control-plane con taint e nodi worker ordinari",
+          "workload_setup": "DaemonSet di sistema posizionato su nodi control-plane.",
+          "stress_or_trigger": "Pressione elevata di memoria/CPU sui nodi di control plane generata da altri pod di sistema.",
+          "expected_scheduler_behavior": "Il pod system-cluster-critical mantiene la massima priorità assoluta e non viene mai preemption-evicted da pod utente.",
+          "metrics_to_collect": [
+            "pod_status_phase",
+            "system_pod_availability_pct"
+          ]
+        },
+        "realism_notes": "Riservato a componenti core di rete, CNI, storage driver o agenti di cluster essenziali."
+      }
+    ],
+    "experimental_suite": [
+      {
+        "scenario_name": "Preemption Efficiency & Eviction Latency Test",
+        "target_pattern_ids": [
+          "EXP-01",
+          "EXP-04",
+          "EXP-05"
+        ],
+        "goal": "Misurare il tempo necessario a kube-scheduler per individuare le vittime, inviare l'eviction ed effettuare il binding di un pod ad alta priorità in presenza di cluster totalmente saturo da pod a bassa priorità.",
+        "parameters_sweep": "Numero pod di sfondo 50..200, Repliche High-Priority 1..10, Nodi 4"
+      },
+      {
+        "scenario_name": "Non-Preempting Priority Queue Behavior",
+        "target_pattern_ids": [
+          "EXP-02",
+          "EXP-03"
+        ],
+        "goal": "Verificare il corretto ordinamento della coda di scheduling (PrioritySort) in assenza di eviction quando le risorse si liberano gradualmente.",
+        "parameters_sweep": "Frequenza di rilascio risorse 1 pod/sec, Rapporto pod non-preempting vs normali 3:1"
+      },
+      {
+        "scenario_name": "Preemption Under Multi-Constraint Strain (Zone & Anti-Affinity)",
+        "target_pattern_ids": [
+          "EXP-07",
+          "EXP-08"
+        ],
+        "goal": "Valutare l'overhead dell'algoritmo di preemption quando deve calcolare quali pod terminare senza violare vincoli rigidi di NodeAffinity e PodAntiAffinity.",
+        "parameters_sweep": "Nodi per zona 2..6, Numero zone 3, Repliche High Priority 4..12, Pod sanzionabili per nodo 5..15"
+      },
+      {
+        "scenario_name": "System Infrastructure Shielding Test",
+        "target_pattern_ids": [
+          "EXP-06"
+        ],
+        "goal": "Dimostrare che i workload critici di sistema (system-cluster-critical) non subiscono mai starvation o eviction anche durante picchi estremi di carico applicativo.",
+        "parameters_sweep": "Carico CPU synthetic 100% su nodi control plane, Repliche DaemonSet di sistema 3"
+      }
+    ],
+    "cross_constraint_insights": [
+      "La preemption è strettamente subordinata alla fase di Filter: se un nodo viene scartato per NodeAffinity o PodAntiAffinity rigida, lo scheduler non considera i pod su quel nodo come candidati alla preemption, anche se a priorità inferiore.",
+      "L'uso combinato di PriorityClass ad alta priorità e PodAntiAffinity preferenziale (scoring) permette di bilanciare disponibilità e resilienza: il pod viene posizionato su un nodo libero se disponibile, altrimenti forza l'eviction su un nodo occupato pur di essere schedulato.",
+      "L'assenza di preemption (preemptionPolicy: Never) trasforma il concetto di PriorityClass in una sola prioritizzazione di coda (scheduling queue sorting), annullando l'impatto distruttivo su workload batch in corso."
+    ],
+    "global_limitations": [
+      "I valori associati ai template Helm non renderizzati (Priority:Assign:templated, 3 repository) non offrono visibilità diretta sulle classi di priorità effettivamente utilizzate in produzione senza i file di valori specifici.",
+      "Nel dataset 12 repository includono documentazione o fixture di test con nomi di PriorityClass dimostrativi o fittizi.",
+      "Non è possibile tracciare staticamente le PriorityClass definite esternamente al repository (es. create via manifest di bootstrap del cluster cloud provider)."
+    ],
+    "grounding_warnings": []
+  },
+  "ai_error": null
+}
